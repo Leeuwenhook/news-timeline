@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const source = process.env.CLIPS_VAULT_DIR || '/home/homelab2/notes/PROJECT-有明确目标的项目/新闻剪报时间线/剪报';
+const target = path.resolve(__dirname, '../content/clips');
+if (!fs.statSync(source).isDirectory()) throw new Error(`剪报目录不存在：${source}`);
+const clips = fs.readdirSync(source, { withFileTypes: true }).filter(e => e.isFile() && e.name.endsWith('.md') && !e.name.startsWith('_'));
+fs.mkdirSync(target, { recursive: true });
+const names = new Set(clips.map(e => e.name));
+for (const e of fs.readdirSync(target, { withFileTypes: true })) if (e.isFile() && e.name.endsWith('.md') && !names.has(e.name)) fs.unlinkSync(path.join(target, e.name));
+for (const e of clips) fs.copyFileSync(path.join(source, e.name), path.join(target, e.name));
+console.log(`已同步 ${clips.length} 篇剪报。请检查 git diff 后再发布。`);

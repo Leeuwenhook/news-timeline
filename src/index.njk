@@ -1,0 +1,13 @@
+---
+permalink: index.html
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="把值得记住的新闻，留在时间里。"><title>新闻剪报时间线</title><link rel="stylesheet" href="assets/style.css"><script src="assets/filter.js" defer></script></head>
+<body><div class="page"><header class="masthead"><p class="eyebrow">THE NEWS ARCHIVE · 一份持续生长的记录</p><h1>新闻剪报<span>时间线</span></h1><p class="intro">把值得记住的新闻，留在时间里。</p><div class="header-bottom"><span>从一条新闻，看到更长的时间。</span><span>{{ clips.length }} 篇剪报</span></div></header>
+<main>{% if clips.length %}
+<div class="filter" aria-label="按标签筛选"><span class="filter-label">筛选标签</span><div class="filter-buttons"><button type="button" class="tag active" data-filter="" aria-pressed="true">全部</button>{% for tag in allTags %}<button type="button" class="tag" data-filter="{{ tag }}" aria-pressed="false">{{ tag }}</button>{% endfor %}</div></div>
+<p id="no-results" class="empty" hidden>没有符合这个标签的剪报。</p><div class="timeline">
+{% for year in years %}<section class="year-group"><div class="year"><h2>{{ year.name }}</h2><span>YEAR / {{ year.name }}</span></div>
+{% for month in year.months %}<section class="month-group"><h3>{{ month.name }}<small>月</small></h3><div class="entries">
+{% for clip in month.clips %}<article class="entry" data-tags="{{ clip.tags | dump | escape }}"><div class="entry-meta"><time datetime="{{ clip.date }}">{{ clip.date }}</time><span>{{ clip.source }}</span></div><h4><a href="{{ clip.url }}" target="_blank" rel="noopener noreferrer">{{ clip.title }} <span aria-hidden="true">↗</span></a></h4><p class="why">{{ clip.why }}</p><div class="entry-tags">{% for tag in clip.tags %}<span>{{ tag }}</span>{% endfor %}</div>{% if clip.body | trim %}<details><summary>阅读摘要 <span>＋</span></summary><div class="body">{{ clip.body | safe }}</div></details>{% endif %}</article>{% endfor %}</div></section>{% endfor %}</section>{% endfor %}</div>
+{% else %}<div class="empty-state"><span>✳</span><h2>时间线，等待第一篇剪报。</h2><p>值得记住的故事，稍后会出现在这里。</p></div>{% endif %}</main><footer><span>新闻剪报时间线</span><span>记录此刻，留给以后。</span></footer></div></body></html>

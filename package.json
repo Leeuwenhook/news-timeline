@@ -1,0 +1,19 @@
+{
+  "name": "sauger",
+  "version": "1.0.0",
+  "description": "把重要新闻按时间线展示的公开网站。剪报原稿在主人的 Obsidian vault（PROJECT-有明确目标的项目/新闻剪报时间线/剪报/）。",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "sync": "node scripts/sync-from-vault.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "sanitize-html": "^2.18.2"
+  },
+  "private": true
+}
